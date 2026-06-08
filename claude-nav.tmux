@@ -23,6 +23,12 @@
 # ─────────────────────────────────────────────────────────────────────────────
 CURRENT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" && pwd)"
 
+# Publicamos la ruta real de instalación como opción de tmux. Así los
+# instaladores (install-hooks.sh / uninstall-hooks.sh) se pueden invocar sin
+# hardcodear rutas: funcionan igual estén en ~/.config/tmux/plugins,
+# ~/.tmux/plugins o donde TPM los haya puesto.
+tmux set -g @claude_nav_path "$CURRENT_DIR"
+
 get() {
   local v
   v="$(tmux show-option -gqv "$1" 2>/dev/null)"

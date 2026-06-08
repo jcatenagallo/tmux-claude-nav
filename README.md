@@ -34,13 +34,20 @@ Recargá tmux y hacé `prefix + I` para instalar. Listo: ya ves la barra y podé
 
 ### Indicador 🟡 de aprobación (opt-in)
 
-El color 🟡 necesita 3 hooks en tu `~/.claude/settings.json`. **Es opcional** (sin él tenés 🔵/🟢, solo te perdés el 🟡). Para activarlo, corré una vez:
+El color 🟡 necesita 3 hooks en tu `~/.claude/settings.json`. **Es opcional** (sin él tenés 🔵/🟢, solo te perdés el 🟡). Para activarlo, corré una vez (la ruta la resuelve el propio plugin, así que funciona sin importar dónde lo haya instalado TPM):
 
 ```sh
-~/.tmux/plugins/tmux-claude-nav/install-hooks.sh
+"$(tmux show-option -gqv @claude_nav_path)/install-hooks.sh"
 ```
 
-Es idempotente, hace backup de tu `settings.json` y no toca ningún otro hook tuyo. Para revertir: `uninstall-hooks.sh`.
+> **¿Fuera de tmux o el plugin todavía no cargó?** La opción `@claude_nav_path` queda vacía. Usá la ruta directa (cubre instalaciones XDG y clásicas):
+> ```sh
+> P="${XDG_CONFIG_HOME:-$HOME/.config}/tmux/plugins/tmux-claude-nav"
+> [ -d "$P" ] || P="$HOME/.tmux/plugins/tmux-claude-nav"
+> "$P/install-hooks.sh"
+> ```
+
+Es idempotente, hace backup de tu `settings.json` y no toca ningún otro hook tuyo. Para revertir: `uninstall-hooks.sh` (ver [Desinstalar](#desinstalar)).
 
 ## Atajos
 
@@ -85,7 +92,7 @@ Como presencia y trabajando/terminó no dependen de los hooks, el plugin sigue s
 ## Desinstalar
 
 ```sh
-~/.tmux/plugins/tmux-claude-nav/uninstall-hooks.sh   # quita los hooks (si los instalaste)
+"$(tmux show-option -gqv @claude_nav_path)/uninstall-hooks.sh"   # quita los hooks (si los instalaste)
 ```
 y sacá la línea `set -g @plugin 'jcatenagallo/tmux-claude-nav'` de tu `tmux.conf`.
 
